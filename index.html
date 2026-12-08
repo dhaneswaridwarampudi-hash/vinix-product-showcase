@@ -1,0 +1,432 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ShowCase - Product Showcase Platform</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <!-- HEADER AND NAVIGATION -->
+    <header class="header">
+        <div class="logo">📦 ShowCase</div>
+
+        <nav class="navbar">
+            <a href="#home">Home</a>
+            <a href="#catalog">Products</a>
+            <a href="#categories">Categories</a>
+            <a href="#wishlist">Wishlist</a>
+            <a href="#compare">Compare</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <button id="login-open" class="login-btn">
+            Login / Register
+        </button>
+    </header>
+
+    <main>
+
+        <!-- HERO SECTION -->
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <p class="subtitle">DISCOVER • EXPLORE • SHOP</p>
+
+                <h1>Discover Products<br>
+                    That Inspire You</h1>
+
+                <p>
+                    Explore amazing products, compare features,
+                    read reviews and discover your favourites.
+                </p>
+
+                <a href="#catalog" class="primary-btn">
+                    Explore Products →
+                </a>
+            </div>
+
+            <div class="hero-image">
+                <span>🛍️</span>
+                <h2>Explore Our Collection</h2>
+                <p>Find something you love!</p>
+            </div>
+        </section>
+
+        <!-- FEATURED PRODUCTS -->
+        <section class="section" id="featured">
+            <div class="section-heading">
+                <p class="subtitle">HANDPICKED FOR YOU</p>
+                <h2>Featured Products</h2>
+                <p>Explore our specially selected products.</p>
+            </div>
+
+            <div class="product-grid" id="featured-grid">
+                <!-- JavaScript loads featured products -->
+            </div>
+        </section>
+
+        <!-- CATEGORIES -->
+        <section class="section categories-section" id="categories">
+            <div class="section-heading">
+                <p class="subtitle">EXPLORE COLLECTIONS</p>
+                <h2>Shop by Categories</h2>
+                <p>Discover products from different categories.</p>
+            </div>
+
+            <div class="category-grid" id="category-grid">
+                <!-- JavaScript loads categories -->
+            </div>
+        </section>
+
+        <!-- PRODUCT CATALOG -->
+        <section class="section" id="catalog">
+            <div class="section-heading">
+                <p class="subtitle">OUR COLLECTION</p>
+                <h2>Product Catalog</h2>
+                <p>Search, filter and explore our products.</p>
+            </div>
+
+            <div class="catalog-tools">
+
+                <input
+                    type="search"
+                    id="product-search"
+                    placeholder="Search products..."
+                    aria-label="Search products"
+                >
+
+                <select id="category-filter">
+                    <option value="All">All Categories</option>
+                    <option value="Electronics">Electronics</option>
+                    <option value="Fashion">Fashion</option>
+                    <option value="Books">Books</option>
+                    <option value="Home & Living">Home & Living</option>
+                    <option value="Sports & Outdoors">Sports & Outdoors</option>
+                    <option value="Gaming">Gaming</option>
+                </select>
+
+                <select id="sort-products">
+                    <option value="default">Sort Products</option>
+                    <option value="low-high">Price: Low to High</option>
+                    <option value="high-low">Price: High to Low</option>
+                    <option value="rating">Highest Rated</option>
+                    <option value="name">Name: A to Z</option>
+                </select>
+
+            </div>
+
+            <div class="product-grid" id="product-grid">
+                <!-- JavaScript loads products -->
+            </div>
+        </section>
+
+        <!-- PRODUCT DETAILS -->
+        <section class="section detail-section" id="product-detail" hidden>
+            <div class="section-heading">
+                <h2>Product Details</h2>
+            </div>
+
+            <div id="detail-content">
+                <!-- JavaScript displays selected product -->
+            </div>
+        </section>
+
+        <!-- PRODUCT COMPARISON -->
+        <section class="section" id="compare">
+            <div class="section-heading">
+                <p class="subtitle">MAKE SMART CHOICES</p>
+                <h2>Product Comparison</h2>
+                <p>Compare your favourite products side by side.</p>
+            </div>
+
+            <div class="compare-tools">
+                <select id="compare-select">
+                    <option value="">Select a product</option>
+                </select>
+
+                <button id="add-compare" class="primary-btn">
+                    Add to Compare
+                </button>
+
+                <button id="clear-compare" class="secondary-btn">
+                    Clear
+                </button>
+            </div>
+
+            <div id="compare-container">
+                <p>No products selected for comparison.</p>
+            </div>
+        </section>
+
+        <!-- WISHLIST -->
+        <section class="section" id="wishlist">
+            <div class="section-heading">
+                <p class="subtitle">YOUR FAVOURITES</p>
+                <h2>My Wishlist ❤️</h2>
+                <p>Keep your favourite products in one place.</p>
+            </div>
+
+            <div class="product-grid" id="wishlist-grid">
+                <p>Your wishlist is currently empty.</p>
+            </div>
+        </section>
+
+        <!-- REVIEWS AND RATINGS -->
+        <section class="section" id="reviews">
+            <div class="section-heading">
+                <p class="subtitle">CUSTOMER FEEDBACK</p>
+                <h2>Reviews & Ratings ⭐</h2>
+                <p>Share your experience with our products.</p>
+            </div>
+
+            <form id="review-form" class="form-card">
+
+                <div class="form-group">
+                    <label for="review-product">Select Product</label>
+                    <select id="review-product" required>
+                        <option value="">Choose a product</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="review-user">Your Name</label>
+                    <input
+                        type="text"
+                        id="review-user"
+                        placeholder="Enter your name"
+                        maxlength="60"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="review-rating">Rating</label>
+                    <select id="review-rating" required>
+                        <option value="5">★★★★★ - Excellent</option>
+                        <option value="4">★★★★ - Very Good</option>
+                        <option value="3">★★★ - Good</option>
+                        <option value="2">★★ - Fair</option>
+                        <option value="1">★ - Poor</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="review-comment">Your Review</label>
+                    <textarea
+                        id="review-comment"
+                        placeholder="Write your review..."
+                        maxlength="500"
+                        rows="4"
+                        required
+                    ></textarea>
+                </div>
+
+                <button type="submit" class="primary-btn">
+                    Submit Review
+                </button>
+
+                <p id="review-message" role="status"></p>
+            </form>
+
+            <div id="review-list" class="review-grid">
+                <!-- JavaScript displays reviews -->
+            </div>
+        </section>
+
+        <!-- PRODUCT DEMO -->
+        <section class="section" id="demo">
+            <div class="section-heading">
+                <p class="subtitle">SEE IT IN ACTION</p>
+                <h2>Product Demonstration</h2>
+                <p>Explore product demonstrations and videos.</p>
+            </div>
+
+            <div class="demo-box" id="demo-box">
+                <span>▶️</span>
+                <h3>Product Demo Showcase</h3>
+                <p>Select a product to explore its demonstration.</p>
+            </div>
+        </section>
+
+        <!-- BRANDS -->
+        <section class="section" id="brands">
+            <div class="section-heading">
+                <p class="subtitle">TRUSTED COLLECTIONS</p>
+                <h2>Popular Brands</h2>
+            </div>
+
+            <div class="brand-grid" id="brand-grid">
+                <!-- JavaScript displays brands -->
+            </div>
+        </section>
+
+        <!-- SIMULATED LOGIN -->
+        <section class="section" id="account">
+            <div class="section-heading">
+                <p class="subtitle">WELCOME TO SHOWCASE</p>
+                <h2>Login / Register</h2>
+                <p>Try the demonstration account interface.</p>
+            </div>
+
+            <form id="login-form" class="form-card">
+
+                <div class="form-group">
+                    <label for="login-name">Name</label>
+                    <input
+                        type="text"
+                        id="login-name"
+                        placeholder="Enter your name"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="login-role">Choose Role</label>
+                    <select id="login-role">
+                        <option value="User">User</option>
+                        <option value="Admin">Admin (Demo)</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="primary-btn">
+                    Continue
+                </button>
+
+                <p id="login-message" role="status"></p>
+            </form>
+        </section>
+
+        <!-- ADMIN DASHBOARD -->
+        <section class="section" id="admin-dashboard">
+            <div class="section-heading">
+                <p class="subtitle">MANAGE YOUR COLLECTION</p>
+                <h2>Admin Dashboard</h2>
+                <p>Demonstration product management panel.</p>
+            </div>
+
+            <div class="admin-summary">
+                <div class="stat-card">
+                    <h3>Total Products</h3>
+                    <p id="admin-product-count">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Total Reviews</h3>
+                    <p id="admin-review-count">0</p>
+                </div>
+            </div>
+
+            <form id="product-form" class="form-card">
+                <h3>Add New Product</h3>
+
+                <div class="form-group">
+                    <label for="new-product-name">Product Name</label>
+                    <input
+                        type="text"
+                        id="new-product-name"
+                        maxlength="100"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="new-product-price">Price</label>
+                    <input
+                        type="number"
+                        id="new-product-price"
+                        min="0"
+                        step="0.01"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="new-product-category">Category</label>
+                    <select id="new-product-category" required>
+                        <option value="Electronics">Electronics</option>
+                        <option value="Fashion">Fashion</option>
+                        <option value="Books">Books</option>
+                        <option value="Home & Living">Home & Living</option>
+                        <option value="Sports & Outdoors">Sports & Outdoors</option>
+                        <option value="Gaming">Gaming</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="primary-btn">
+                    Add Product
+                </button>
+
+                <p id="admin-message" role="status"></p>
+            </form>
+        </section>
+
+        <!-- CONTACT -->
+        <section class="section contact-section" id="contact">
+            <div class="section-heading">
+                <p class="subtitle">GET IN TOUCH</p>
+                <h2>Contact Us</h2>
+                <p>Have questions about our products? Send us an inquiry.</p>
+            </div>
+
+            <form id="contact-form" class="form-card">
+
+                <div class="form-group">
+                    <label for="contact-name">Your Name</label>
+                    <input
+                        type="text"
+                        id="contact-name"
+                        maxlength="80"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="contact-email">Email Address</label>
+                    <input
+                        type="email"
+                        id="contact-email"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="contact-message">Message</label>
+                    <textarea
+                        id="contact-message"
+                        rows="4"
+                        maxlength="1000"
+                        required
+                    ></textarea>
+                </div>
+
+                <button type="submit" class="primary-btn">
+                    Send Inquiry
+                </button>
+
+                <p id="contact-status" role="status"></p>
+            </form>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <h2>📦 ShowCase</h2>
+        <p>Discover. Explore. Share.</p>
+
+        <div class="footer-links">
+            <a href="#home">Home</a>
+            <a href="#catalog">Products</a>
+            <a href="#contact">Contact</a>
+        </div>
+
+        <p>© 2026 ShowCase. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
